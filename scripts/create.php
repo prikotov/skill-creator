@@ -89,7 +89,7 @@ if (count(scandir($dir)) > 2) {
 $map = [
     '{{name}}' => $name,
     '{{Title}}' => $title,
-    '{{description}}' => $description,
+    '{{description}}' => '"' . addcslashes($description, "\\\"") . '"', // в кавычках: «: » внутри иначе ломает YAML, и pi навык не грузит
     '{{owner}}' => $owner,
     '{{license}}' => $license,
     '{{updated}}' => gmdate('Y-m-d H:i') . ' UTC',
@@ -169,7 +169,8 @@ require_once __DIR__ . '/../lib.php';
 \$lines = explode("\n", \$skill);
 check((\$lines[0] ?? '') === '---', 'SKILL.md: frontmatter открывается');
 check(str_starts_with(\$lines[1] ?? '', 'name: {$name}'), 'SKILL.md: name');
-check(str_starts_with(\$lines[2] ?? '', 'description: '), 'SKILL.md: description');
+check(str_starts_with(\$lines[2] ?? '', 'description: "') && str_ends_with(rtrim(\$lines[2] ?? ''), '"'), 'SKILL.md: description в кавычках (иначе «: » внутри ломает YAML, и pi навык не грузит)');
+check(mb_strlen(trim(substr(\$lines[2] ?? '', 13), '"')) <= 1024, 'SKILL.md: description до 1024 символов');
 check(array_search('---', array_slice(\$lines, 1, 20), true) !== false, 'SKILL.md: frontmatter закрывается');
 foreach (['Когда использовать', 'Как использовать', 'Результат', 'Правила для агента'] as \$h) {
     check(str_contains(\$skill, '## ' . \$h), "SKILL.md: раздел {\$h}");
