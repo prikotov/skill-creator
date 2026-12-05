@@ -209,6 +209,26 @@ if (\$fail !== []) {
 }
 
 PHP);
+
+// Порог готовности: тест свежей сессией обязателен (scripts/test-session.php).
+// Плейсхолдеры видны в placeholders_left, пока навык не прошёл тест свежей сессией.
+$put('tests/fresh-session.md', <<<MD
+# Тест свежей сессией — {$name}
+
+Порог готовности: навык не «готов» без теста свежей сессией (офлайн-тесты и живая
+проверка скриптов недостаточны — они проверяют код, не самодостаточность методики).
+Запусти: `php <skill-creator>/scripts/test-session.php --skill <dir> --project <проект>
+--task "..." --label typical --criterion "..."` (типовая, пограничная, неуместная).
+
+## Задачи и критерии (записать ДО выполнения)
+- Типовая: {{TYPICAL_TASK}} — критерий: {{TYPICAL_CRITERION}}
+- Пограничная: {{BOUNDARY_TASK}} — критерий: {{BOUNDARY_CRITERION}}
+- Неуместная: {{INAPPROPRIATE_TASK}} — критерий: {{INAPPROPRIATE_CRITERION}}
+
+## Вердикты
+{{FRESH_SESSION_VERDICTS}}
+
+MD);
 // hash каркаса считает scripts/hash.php — единственная реализация процедуры
 // из references/package.md
 exec('php ' . escapeshellarg(ROOT . '/scripts/hash.php') . ' --write ' . escapeshellarg($dir), $hashOut, $hashRc);

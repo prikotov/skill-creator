@@ -42,9 +42,10 @@ check($rc === 1 && ($d['ok'] ?? true) === false, 'create: --dir только д�
 // 2. каркас: структура и документация; скрипты и references агент добавляет сам
 $d = runCreate($root, $dir, ['--name', 'demo-skill'], $rc);
 check($rc === 0 && ($d['ok'] ?? false) === true, 'create: каркас создан');
-foreach (['SKILL.md', 'README.md', 'AGENTS.md', 'CHANGELOG.md', 'LICENSE', '.github/workflows/ci.yml', 'tests/run.php', 'tests/lib.php', 'tests/docs/skill-md.php', '.gitignore'] as $f) {
+foreach (['SKILL.md', 'README.md', 'AGENTS.md', 'CHANGELOG.md', 'LICENSE', '.github/workflows/ci.yml', 'tests/run.php', 'tests/lib.php', 'tests/docs/skill-md.php', 'tests/fresh-session.md', '.gitignore'] as $f) {
     check(is_file($dir . '/' . $f), "create: есть {$f}");
 }
+check(str_contains((string)file_get_contents($dir . '/tests/fresh-session.md'), '{{FRESH_SESSION_VERDICTS}}'), 'create: fresh-session.md с плейсхолдером вердиктов');
 check(!is_dir($dir . '/scripts') && !is_dir($dir . '/references'), 'create: scripts и references не создаются');
 check(str_contains((string)file_get_contents($dir . '/CHANGELOG.md'), '## 0.1.0 — '), 'create: CHANGELOG с первой версией 0.1.0 и датой');
 check(count($d['placeholders_left'] ?? []) > 0, 'create: плейсхолдеры перечислены');
