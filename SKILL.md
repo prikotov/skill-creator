@@ -3,9 +3,9 @@ name: skill-creator
 description: "Создание, проверка и развитие навыков для ИИ-агентов. Применяй, когда просят сделать навык, проверить или оценить SKILL.md, собрать опыт использования, улучшить навык, оформить репозиторий для публикации."
 license: MIT
 package: https://github.com/prikotov/skill-creator
-version: 0.1.3
-updated: 2026-12-05 07:00 UTC
-hash: f8574331882c958a0f36e1b950ba66f570517bd6e7f3247cda42a78c4064e5fd
+version: 0.1.4
+updated: 2026-12-05 07:15 UTC
+hash: 8a6f0e89aa643244ce3a8c6e24561bc055044ef074e7d381a76b23e277723d12
 ---
 
 # Skill Creator
@@ -85,6 +85,22 @@ php <skill-dir>/scripts/create.php --name cbr-core --dir /path/to/cbr-core \
 **Порог готовности: навык не «готов» без теста свежей сессией.** Офлайн-тесты
 (парсеры/математика на фикстурах) и живая проверка скриптов проверяют код, но **не
 самодостаточность методики** — их недостаточно. Пропуск теста свежей сессией — ошибка.
+
+**Механический барьер.** Каркас (`create.php`) создаёт `tests/fresh-session.md` с
+плейсхолдерами — они видны в `placeholders_left`, пока навык не прошёл тест. Запусти
+тест одной командой (типовая, пограничная, неуместная задачи):
+
+```bash
+php <skill-dir>/scripts/test-session.php --skill /path/to/skill --project /path/to/project \
+  --task "типовая" --label typical --criterion "критерий успеха" \
+  --task "пограничная" --label boundary --criterion "..." \
+  --task "неуместная" --label inappropriate --criterion "..."
+```
+
+Скрипт запускает `pi -a -p` в каталоге проекта, сохраняет выводы в `tests/fresh-session/`
+и пишет `tests/fresh-session.md` с вердиктами `{{VERDICT_*}}`. Сверь выводы с критериями,
+замени плейсхолдеры на PASS/FAIL. **Навык готов только когда `tests/fresh-session.md`
+без `{{…}}` и все вердикты PASS.**
 
 Тестируй навык отдельной сессией агента: свежая сессия видит только SKILL.md
 и его файлы — она проверяет самодостаточность навыка. Это тестирование
