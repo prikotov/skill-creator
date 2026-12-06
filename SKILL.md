@@ -5,7 +5,7 @@ license: MIT
 package: https://github.com/prikotov/skill-creator
 version: 0.1.5
 updated: 2026-12-06 08:10 UTC
-hash: 88b85b8c9f03754f4e8831e21e0bf1bd1e3bc55b505719e8a637455fe9c1527e
+hash: 86006885b06d986cbf5c1f3b9e7eb0a76996eb7ee33f713e0d401ad67c471b3e
 ---
 
 # Skill Creator
