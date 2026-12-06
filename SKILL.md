@@ -3,9 +3,9 @@ name: skill-creator
 description: "Создание, проверка и развитие навыков для ИИ-агентов. Применяй, когда просят сделать навык, проверить или оценить SKILL.md, собрать опыт использования, улучшить навык, оформить репозиторий для публикации."
 license: MIT
 package: https://github.com/prikotov/skill-creator
-version: 0.1.4
-updated: 2026-12-05 07:15 UTC
-hash: 8a6f0e89aa643244ce3a8c6e24561bc055044ef074e7d381a76b23e277723d12
+version: 0.1.5
+updated: 2026-12-06 08:10 UTC
+hash: 88b85b8c9f03754f4e8831e21e0bf1bd1e3bc55b505719e8a637455fe9c1527e
 ---
 
 # Skill Creator
@@ -236,6 +236,9 @@ hash: <sha256>
 - `version`: версия навыка; внешняя (тег источника) либо локальная.
 - `updated`: дата и время последней правки, `YYYY-MM-DD HH:MM UTC`.
 - `hash`: отпечаток содержимого копии; пересчёт — `scripts/hash.php --write`.
+  В корне навыка не учитываются `vendor/`, `node_modules/` (зависимости) и `var/`
+  (рабочие файлы), на любой глубине — `data/`, `.git/`, `.idea/`, `.vscode/` —
+  `references/package.md`.
 
 #### Тело SKILL.md
 

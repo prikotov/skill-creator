@@ -1,0 +1,5 @@
+SHA-256 файла `reports/segezha-spor-20261205/report.html`:
+
+```
+c32798e015f846e6e089330d52f71e47a84075033b76c4c3e0a66a4dc550c1f3
+```

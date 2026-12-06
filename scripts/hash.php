@@ -9,12 +9,26 @@
  * склеивают. Строки hash: в файлах навыка при подсчёте заменяют на соль
  * «hash: package» — иначе значение зависело бы от самого себя: hash пишется
  * и в SKILL.md, и в записи CHANGELOG.
- * Каталоги .git/ и data/ в подсчёт не входят.
- * stdout — JSON; ошибки — в stderr. Код выхода 0/1.
+ * В подсчёт не входят:
+ *   - на любой глубине: .git, .idea, .vscode — служебные; data — сырые выгрузки;
+ *   - только в корне навыка: vendor, node_modules — зависимости, ставит менеджер
+ *     пакетов (их состав закреплён composer.lock / package-lock.json, а эти файлы
+ *     в подсчёт входят); var — рабочие файлы (кэш, лог).
+ * Иначе hash зависел бы от того, выполнен ли composer install и запускались ли
+ * скрипты. Вложенные каталоги с теми же именами (tests/fixtures/…/node_modules —
+ * заглушка для тестов) — содержимое навыка, они в подсчёте.
+ * stdout — JSON: hash, files — сколько файлов вошло, excluded — сколько файлов
+ * пропущено по каждому каталогу. Ошибки — в stderr. Код выхода 0/1.
  * Файлы только читает; в режиме --write перезаписывает строку hash:
  * во frontmatter SKILL.md (строки hash: в теле — примеры доков — не трогает).
  */
 declare(strict_types=1);
+
+/** Каталоги, не входящие в подсчёт на любой глубине (служебные, сырые данные). */
+const EXCLUDED_ANYWHERE = ['.git', '.idea', '.vscode', 'data'];
+
+/** Каталоги корня навыка, не входящие в подсчёт (зависимости и рабочие файлы). */
+const EXCLUDED_ROOT = ['node_modules', 'vendor', 'var'];
 
 function fail(string $msg): never
 {
@@ -32,20 +46,34 @@ if ($dir === '--write') {
 if ($dir === '' || !is_dir($dir) || !is_readable($dir)) {
     fail('usage: php scripts/hash.php [--write] <каталог-навыка>');
 }
+$root = realpath($dir);
+if ($root === false) {
+    fail("каталог недоступен: {$dir}");
+}
 
-$it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS));
+$it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS));
 $files = [];
+$excluded = [];
 foreach ($it as $f) {
     /** @var SplFileInfo $f */
     if (!$f->isFile()) {
         continue;
     }
     $path = $f->getPathname();
-    if (str_contains($path, '/.git/') || str_contains($path, '/data/')) {
+    $segments = explode(DIRECTORY_SEPARATOR, substr($path, strlen($root) + 1));
+    $dirs = array_slice($segments, 0, -1);
+    $skipped = array_intersect($dirs, EXCLUDED_ANYWHERE);
+    if ($skipped === [] && count($segments) > 1 && in_array($segments[0], EXCLUDED_ROOT, true)) {
+        $skipped = [$segments[0]];
+    }
+    if ($skipped !== []) {
+        $name = reset($skipped);
+        $excluded[$name] = ($excluded[$name] ?? 0) + 1;
         continue;
     }
     $files[] = $path;
 }
+ksort($excluded);
 sort($files);
 if ($files === []) {
     fail("в каталоге нет файлов: {$dir}");
@@ -83,5 +111,6 @@ echo json_encode([
     'ok' => true,
     'hash' => $hash,
     'files' => count($files),
+    'excluded' => $excluded,
     'written' => $write,
 ], JSON_UNESCAPED_UNICODE), "\n";
