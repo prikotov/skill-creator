@@ -67,7 +67,7 @@ $d = json_decode(implode("\n", $o), true) ?? [];
 check($rc === 0 && ($d['hash'] ?? '') === $before, 'hash --write: значение стабильно');
 check(str_contains((string)file_get_contents($dir . '/SKILL.md'), 'hash: ' . $before), 'hash --write: вписан в SKILL.md');
 
-// hash-строка в не-SKILL файле (как в CHANGELOG) не влияет на подсчёт
+// hash-строка в не-SKILL файле (старые записи CHANGELOG) не влияет на подсчёт
 $chlog = $dir . '/CHANGELOG.md';
 file_put_contents($chlog, "# Changelog\n\n## 0.1.0 — 2026-01-01\n\nhash: " . str_repeat('0', 64) . "\n");
 $o = [];

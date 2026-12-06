@@ -1,0 +1,1 @@
+**83,3782 ₽ за $1** — официальный курс Банка России на 05.12.2026 (дата в источнике: `ValCurs Date="05.12.2026"`, cbr.ru/scripts/XML_daily.asp; сырьё — [data/cbr/2026-12-05/](<file:///home/user/MyProjects/fin-advisor/data/cbr/2026-12-05/XML_daily-15-16-20.xml>)).
