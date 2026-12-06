@@ -3,9 +3,9 @@ name: skill-creator
 description: "Создание, проверка и развитие навыков для ИИ-агентов. Применяй, когда просят сделать навык, проверить или оценить SKILL.md, собрать опыт использования, улучшить навык, оформить репозиторий для публикации."
 license: MIT
 package: https://github.com/prikotov/skill-creator
-version: 0.1.5
-updated: 2026-12-06 08:10 UTC
-hash: 86006885b06d986cbf5c1f3b9e7eb0a76996eb7ee33f713e0d401ad67c471b3e
+version: 0.1.6
+updated: 2026-12-06 08:16 UTC
+hash: 86baf9044199e09e7606490678e764361ae8062f0bca35fdaaa9235b796232b8
 ---
 
 # Skill Creator
@@ -361,7 +361,7 @@ hash: <sha256>
 - [ ] Скрипт не зависит от каталога запуска
 - [ ] Тесты зеркальны исходникам: scripts/x.php → tests/scripts/x.php
 - [ ] `php -l` и `php tests/run.php` зелёные
-- [ ] Улучшения в CHANGELOG.md; `version`, `updated`, `hash` совпадают с верхней записью
+- [ ] Улучшения в CHANGELOG.md; `version` и `updated` совпадают с верхней записью; `hash` пересчитан (`scripts/hash.php`), в запись журнала hash не пишут
 - [ ] Секретов в коде и доке нет; файл конфига в `.gitignore`
 - [ ] Личных путей в коде и доке нет; в примерах — `/path/to/…`
 
