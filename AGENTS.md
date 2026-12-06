@@ -26,7 +26,7 @@
 
 ```
 scripts/create.php   — создание каркаса
-scripts/hash.php     — подсчёт hash навыка: sha256 с солью «hash: package» (references/package.md)
+scripts/hash.php     — подсчёт hash навыка: sha256 с солью «hash: package»; без vendor/, node_modules/, var/ в корне и data/, .git/ на любой глубине (references/package.md)
 assets/*.template.*  — шаблоны (плейсхолдеры {{…}})
 tests/               — тесты зеркально исходникам: scripts/, docs/; run.php — раннер; lib.php — помощники
 references/          — методики и конвенции, на которые ссылается SKILL.md
